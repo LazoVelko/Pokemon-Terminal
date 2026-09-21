@@ -3,23 +3,20 @@ from PIL import Image
 import numpy as np
 
 # Extract palette with rich metadata
-palette = extract_colors(image = ('/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/0655_Delphox.png'),\
-          palette_size=10, alpha_mask_threshold=128)
+# palette = extract_colors(image = ('/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/0655_Delphox.png'),\
+#           palette_size=10, alpha_mask_threshold=128)
 
-# palette = extract_colors(image='/home/adam/Pokemon_Images/Adams_Tests/HQ_Spare_Images/0655_Delphox-Mega.png', palette_size=8)
+palette = extract_colors(image='/home/adam/Pokemon_Images/Adams_Tests/HQ_Images/0655_Delphox-Mega.png',\
+          palette_size=10, alpha_mask_threshold=128)
 
 screenWidth = 1920
 screenHeight = 1080
 
-width = 1
-height = 1
-count = 0
+width = 100
+height = 100
+count = 20
 
-colourList = ['test1', 'test2', 'test3']
-
-print(colourList)
-
-testList = colourList.append('test4')
+colourList = []
 
 # Access color properties with hex support
 for color in palette.colors:
@@ -45,12 +42,18 @@ for color in palette.colors:
     # colourList = colourList.append(testG)
     # colourList = colourList.append(testB)
 
+    colourList.append([testR, testG, testB])
+
     count = count + 1
-    
+
     img = Image.new(mode = "RGB", size = (width, height), color = (testR, testG, testB))
-    # img = Image.new(mode = "RGB", size = (width, height), color = (int(testR2), int(testG2), int(testB2)))
-    img.save('/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/test' + str(count), 'PNG')
+    # img.save('/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/test' + str(count), 'PNG')
+    img.save('/home/adam/Pokemon_Images/Adams_Tests/HQ_Images_JSON/test' + str(count), 'PNG')
     # img.show()
+
+
+    
+
 
 # Export to structured JSON
 # palette.to_json(filename='/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/0655_Delphox-Mega.json', colorspace='hsv')
@@ -63,15 +66,42 @@ print(f"Extraction time: {palette.processing_stats['extraction_time']:.2f}s")
 # Simple export method
 palette.export('my_colors', colorspace='hls', include_metadata=True)
 
+bingus = (colourList[:6])
+# print(colourList)
+# print(bingus)
 
+# for colour in bingus:
 
+    # count = count + 1
 
+    # img = Image.new(mode = "RGB", size = (width, height), color = (testR, testG, testB))
+    # # img.save('/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/test' + str(count), 'PNG')
+    # img.save('/home/adam/Pokemon_Images/Adams_Tests/HQ_Images_JSON/test' + str(count), 'PNG')
+    # # img.show()
 
-print(testList)
+# img  = Image.new(mode = "RGB", size = (screenWidth, screenHeight), color = (testR, testG, testB))
+# img.show()
 
+bingus = str(bingus).replace('[', '').replace(']', '')
+                        
+# c1r = bingus[0][0][0]
+# c1g = bingus[0][0][1]
+# c1b = bingus[0][0][2]
+# c2r = bingus[0][1][0]
+# c2g = bingus[0][1][1]
+# c2b = bingus[0][1][2]
+# c3r = bingus[0][2][0]
+# c3g = bingus[0][2][1]
+# c3b = bingus[0][2][2]
+# c4r = bingus[0][3][0]
+# c4g = bingus[0][3][1]
+# c4b = bingus[0][3][2]
+# c5r = bingus[1][0]
+# c5g = bingus[1][1]
+# c5b = bingus[1][2]
 
-img  = Image.new(mode = "RGB", size = (screenWidth, screenHeight), color = (testR, testG, testB))
-img.show()
+print(bingus)
+
 
 # pip install pylette
 # https://qtiptip.github.io/Pylette/
