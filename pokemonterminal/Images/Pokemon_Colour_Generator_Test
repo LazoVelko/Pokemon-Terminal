@@ -1,15 +1,25 @@
 from pylette import extract_colors
 from PIL import Image
+import numpy as np
 
 # Extract palette with rich metadata
-palette = extract_colors(image = '/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/HQ_Images/0655_Delphox-Mega.png',\
-          palette_size=5, alpha_mask_threshold=128)
+palette = extract_colors(image = ('/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/0655_Delphox.png'),\
+          palette_size=10, alpha_mask_threshold=128)
 
 # palette = extract_colors(image='/home/adam/Pokemon_Images/Adams_Tests/HQ_Spare_Images/0655_Delphox-Mega.png', palette_size=8)
+
+screenWidth = 1920
+screenHeight = 1080
 
 width = 1
 height = 1
 count = 0
+
+colourList = ['test1', 'test2', 'test3']
+
+print(colourList)
+
+testList = colourList.append('test4')
 
 # Access color properties with hex support
 for color in palette.colors:
@@ -22,13 +32,28 @@ for color in palette.colors:
     testG = int(imageColour[2:4], 16)
     testB = int(imageColour[4:], 16)
     print (testR, testG, testB)
+
+    # testR = 255 - testR
+    # testG = 255 - testG
+    # testB = 255 - testB
+
+    # print(testR, testG, testB)
+
+    # colourList = colourList.append('1')
+
+
+    # colourList = colourList.append(testG)
+    # colourList = colourList.append(testB)
+
     count = count + 1
+    
     img = Image.new(mode = "RGB", size = (width, height), color = (testR, testG, testB))
-    img.save('/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/test' + str(count) + '.png', 'PNG')
+    # img = Image.new(mode = "RGB", size = (width, height), color = (int(testR2), int(testG2), int(testB2)))
+    img.save('/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/test' + str(count), 'PNG')
     # img.show()
 
 # Export to structured JSON
-palette.to_json(filename='/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/0655_Delphox-Mega.json', colorspace='hsv')
+# palette.to_json(filename='/home/mark/Adams_Dev_Test/Pokemon-Terminal/pokemonterminal/Images/Colour_Palette_Test/0655_Delphox-Mega.json', colorspace='hsv')
 # palette.to_json(filename='/home/adam/Pokemon_Images/Adams_Tests/HQ_Images_JSON/0655_Delphox-Mega.json', colorspace='hsv')
 
 # Access metadata
@@ -37,6 +62,16 @@ print(f"Extraction time: {palette.processing_stats['extraction_time']:.2f}s")
 
 # Simple export method
 palette.export('my_colors', colorspace='hls', include_metadata=True)
+
+
+
+
+
+print(testList)
+
+
+img  = Image.new(mode = "RGB", size = (screenWidth, screenHeight), color = (testR, testG, testB))
+img.show()
 
 # pip install pylette
 # https://qtiptip.github.io/Pylette/
