@@ -1,0 +1,113 @@
+class pokemonTypeColours:
+    def __init__(self, red, green, blue, hex):
+        self.red = red
+        self.green = green
+        self.blue = blue
+        self.hex = hex
+
+# def typeList(input)
+normal = pokemonTypeColours('163', '163', '161', 'a3a3a1')
+grass = pokemonTypeColours('85', '165', '0', '55a500')
+fire = pokemonTypeColours('213', '29', '0', 'd51d00')
+water = pokemonTypeColours('75', '130', '249', '4b82f9')
+electric = pokemonTypeColours('240', '196', '0', 'f0c400')
+ice = pokemonTypeColours('109', '208', '249', '6dd0f9')
+fighting = pokemonTypeColours('238', '130', '0', 'ee8200')
+poison = pokemonTypeColours('141', '58', '213', '8d3ad5')
+ground = pokemonTypeColours('139', '79', '0', '8b4f00')
+flying = pokemonTypeColours('146', '187', '245', '92bbf5')
+psychic = pokemonTypeColours('222', '59', '122', 'de3b7a')
+bug = pokemonTypeColours('149', '165', '0', '95a500')
+rock = pokemonTypeColours('176', '173', '125', 'b0ad7d')
+ghost = pokemonTypeColours('108', '60', '116', '6c3c74')
+dragon = pokemonTypeColours('90', '94', '235', '5a5eeb')
+dark = pokemonTypeColours('94', '75', '76', '5e4b4c')
+steel = pokemonTypeColours('113', '163', '190', '71a3be')
+fairy = pokemonTypeColours('227', '112', '247', 'e370f7')
+
+# Source - https://stackoverflow.com/a/15168823
+# Posted by Danica
+# Retrieved 2026-09-16, License - CC BY-SA 3.0
+
+
+pokemonHex = {
+            'normal': (normal.red, normal.green, normal.blue, normal.hex),\
+            'grass': (grass.red, grass.green, grass.blue, grass.hex),\
+            'fire': (fire.red, fire.green, fire.blue, fire.hex),\
+            'water': (water.red, water.green, water.blue, water.hex),\
+            'electric': (electric.red, electric.green, electric.blue, electric.hex),\
+            'ice': (ice.red, ice.green, ice.blue, ice.hex),\
+            'fighting': (fighting.red, fighting.green, fighting.blue, fighting.hex),\
+            'poison': (poison.red, poison.green, poison.blue, poison.hex),\
+            'ground': (ground.red, ground.green, ground.blue, ground.hex),\
+            'flying': (flying.red, flying.green, flying.blue, flying.hex),\
+            'psychic': (psychic.red, psychic.green, psychic.blue, psychic.hex),\
+            'bug': (bug.red, bug.green, bug.blue, bug.hex),\
+            'rock': (rock.red, rock.green, rock.blue, rock.hex),\
+            'ghost': (ghost.red, ghost.green, ghost.blue, ghost.hex),\
+            'dragon': (dragon.red, dragon.green, dragon.blue, dragon.hex),\
+            'dark': (dark.red, dark.green, dark.blue, dark.hex),\
+            'steel': (steel.red, steel.green, steel.blue, steel.hex),\
+            'fairy': (fairy.red, fairy.green, fairy.blue, fairy.hex),\
+            }
+pokemonInputOne = input("First Type:")
+if pokemonInputOne in pokemonHex:
+    pokemonOutputOne = pokemonHex[pokemonInputOne]
+    print(pokemonOutputOne)
+else:
+    print("Uh oh, I don't know about that item")
+
+pokemonInputTwo = input("Second Type:")
+if pokemonInputTwo in pokemonHex:
+    pokemonOutputTwo = pokemonHex[pokemonInputTwo]
+    print(pokemonOutputTwo)
+else:
+    print("Uh oh, I don't know about that item")
+
+pokemonRed = ((int(pokemonOutputOne[0]) + int(pokemonOutputTwo[0])) / 2)
+pokemonGreen = ((int(pokemonOutputOne[1]) + int(pokemonOutputTwo[1])) / 2)
+pokemonBlue = ((int(pokemonOutputOne[2]) + int(pokemonOutputTwo[2])) / 2)
+
+
+pokemonRed = hex(round(pokemonRed))
+pokemonGreen = hex(round(pokemonGreen))
+pokemonBlue = hex(round(pokemonBlue))
+
+pokemonHex = pokemonRed[2:] + pokemonGreen[2:] + pokemonBlue[2:]
+
+print(pokemonHex)
+
+
+
+# https://note.nkmk.me/en/python-numpy-generate-gradation-image/
+# https://www.pokemonpalette.com/
+
+# print(test.red)
+# print(test.green)
+# print(test.blue)
+# print(test.alpha)
+
+# for pokemonType in typeList(test):
+#     if test == pokemonType:
+#         print (pokemonType)
+#     else:
+#         continue
+
+# typeOneColourOne
+# typeOneColourTwo
+# typeOneColourThree
+# typeTwoColourOne
+# typeTwoColourTwo
+# typeTwoColourThree = 
+
+# print((int(pokemonHexOutput[:2], 16)), (int(pokemonHexOutput[2:4], 16)), (int(pokemonHexOutput[4:], 16)))
+
+
+
+
+# print   (round((((int(pokemonHexOutputOne[:2], 16))\
+#         + (int(pokemonHexOutputTwo[:2], 16))) / 2)),\
+#         (round(((int(pokemonHexOutputOne[2:4], 16))\
+#         + (int(pokemonHexOutputTwo[2:4], 16))) / 2)),\
+#         (round(((int(pokemonHexOutputOne[4:], 16))\
+#         + (int(pokemonHexOutputTwo[4:], 16))) / 2)))

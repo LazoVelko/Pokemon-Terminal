@@ -1,0 +1,24 @@
+import PIL
+from PIL import ImageFont
+from PIL import Image
+from PIL import ImageDraw
+
+screenWidth = 1920
+screenHeight = 1080
+
+font = ImageFont.truetype("/usr/share/fonts/truetype/DejaVuSans.ttf",200)
+img=Image.new("RGBA", (screenWidth, screenHeight),(120,120,120))
+draw = ImageDraw.Draw(img)
+draw.text((0, 0),"This is a test",(255,255,0),font=font)
+draw.line((100, 200, 150, 300),  fill='green')
+draw.chord((75, 100, 100, 125), 0, 360, fill='blue')
+draw.chord((125, 125, 150, 150), 0, 360, fill='blue')
+draw = ImageDraw.Draw(img)
+
+img.save("test.png")
+
+
+
+# https://stackoverflow.com/questions/26289679/python-create-image-with-multiple-colors-and-add-text
+# https://stackoverflow.com/questions/13053443/drawing-a-line-on-an-image-with-pil
+# https://stackoverflow.com/questions/25668828/how-can-i-create-colour-gradient-in-python
