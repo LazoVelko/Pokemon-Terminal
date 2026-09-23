@@ -65,3 +65,5 @@ plt.show()
 
 
 # https://www.clcoding.com/2025/03/gradient-wave-pattern-using-python.html#google_vignette
+# pip install PyQt6
+# sudo apt install libxcb-cursor0
