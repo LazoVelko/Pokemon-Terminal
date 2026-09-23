@@ -1,0 +1,67 @@
+import PIL
+from PIL import ImageFont
+from PIL import Image
+from PIL import ImageDraw
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+screenWidth = 1920
+screenHeight = 1080
+
+
+
+
+
+x=np.linspace(0,10,500)
+
+y_base1=np.sin(x)
+y_base2=np.cos(x)
+
+fig,ax=plt.subplots(figsize=(19.2,10.8))
+
+for i1 in range(10):
+
+    y_offset1=i1*0.1
+
+    alpha1=1-i1*0.1
+
+    ax.fill_between(x,y_base1-y_offset1,y_base1+y_offset1,color='#342532',alpha=alpha1)
+
+for i2 in range(10):
+
+    y_offset2=i2*0.1
+
+    alpha2=1-i2*0.1
+
+    ax.fill_between(x,y_base2-y_offset2,y_base2+y_offset2,color="#2B0F27",alpha=alpha2)
+
+ax.set_xticks([])
+
+ax.set_yticks([])
+
+ax.set_xlim(0,10)
+
+ax.set_ylim(-2,2)
+
+
+
+
+
+# plt.title("Gradient wave pattern")
+
+# plt.save('/home/adam/Pokemon_Images/Adams_Tests/HQ_Images_JSON/')
+
+plt.show()
+
+
+
+
+
+
+# https://stackoverflow.com/questions/26289679/python-create-image-with-multiple-colors-and-add-text
+# https://stackoverflow.com/questions/13053443/drawing-a-line-on-an-image-with-pil
+# https://stackoverflow.com/questions/25668828/how-can-i-create-colour-gradient-in-python
+
+
+# https://www.clcoding.com/2025/03/gradient-wave-pattern-using-python.html#google_vignette
