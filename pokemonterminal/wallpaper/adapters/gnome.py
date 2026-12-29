@@ -8,7 +8,11 @@ class GnomeProvider(_WProv):
     __session_names = ["gnome", "ubuntu"]
 
     def change_wallpaper(path: str):
-        run(["gsettings", "set", "org.gnome.desktop.background", "picture-uri", f"file://{path}"], check=True)
+        schema = "org.gnome.desktop.background"
+        keys = run(["gsettings", "list-keys", schema], check=True, capture_output=True, text=True).stdout.splitlines()
+        for key in ("picture-uri", "picture-uri-dark"):
+            if key in keys:
+                run(["gsettings", "set", schema, key, f"file://{path}"], check=True)
 
     def is_compatible() -> bool:
         return environ.get("DESKTOP_SESSION", default='').lower() in GnomeProvider.__session_names
