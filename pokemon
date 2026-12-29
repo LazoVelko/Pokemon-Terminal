@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+'use strict';
+
+const { spawnSync } = require('child_process');
+const path = require('path');
+
+const env = { ...process.env };
+env.PYTHONPATH = [__dirname, env.PYTHONPATH].filter(Boolean).join(path.delimiter);
+const python = process.platform === 'win32' ? 'python' : 'python3';
+const result = spawnSync(
+  python,
+  ['-m', 'pokemonterminal', ...process.argv.slice(2)],
+  { stdio: 'inherit', env }
+);
+if (result.error) {
+  console.error(`Unable to start ${python}: ${result.error.message}`);
+  process.exitCode = 1;
+} else {
+  process.exitCode = result.status === null ? 1 : result.status;
+}

@@ -86,7 +86,7 @@ Obviously requires to have [Node.js](https://nodejs.org/) installed.
 
 You can install in any (npm-supported) OS using `npm install --global pokemon-terminal`. That's it, you're done!
 
-Make sure you also have Python installed, `npm` won't automagically do that for you.
+Make sure Python is on your PATH as `python3` (Linux/macOS) or `python` (Windows). On Linux/macOS, install the Python dependency with `python3 -m pip install psutil`.
 
 ## Distutils
 
